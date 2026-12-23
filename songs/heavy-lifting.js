@@ -35,7 +35,7 @@ _$HIT: s("<[-!3 [sd|~]] ~>")
 $PLINK: s("metal:9").seg(16).clip(.2)
   .when("0 0 0 [1 | 0 | 0 | 0]", x => x.speed(saw.range(1, .5).seg(16)))
   .sometimesBy(.2, x => x.ply("2 | 4"))
-  .sometimesBy(.3, x => x.slow("2"))
+  // .sometimesBy(.3, x => x.slow("2"))
   .room(.3)
 
 _$PAD:
@@ -45,7 +45,7 @@ _$PAD:
   .att(.3).rel(.4).sus(1)
   .gain(.4)
 
-$BELL: n(irand(8)).scale("d:dorian")
+_$BELL: n(irand(8)).scale("d:dorian")
   // .struct("x - x - x - x x - - x - - - x [-|x]")
   .s("sine").clip(2).rel(.8)
   .seg("8".slow(2)).degradeBy(.4)
