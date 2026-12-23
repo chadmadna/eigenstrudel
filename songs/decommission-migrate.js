@@ -29,7 +29,7 @@ _$CLAP: stack(
   .room(.7).rsize(2).rfade(.1).rlp(5000)
   .o(3)
 
-_$ACCENT: s("bossdr110_cr".slow(8)).hpf(6000).adsr("0:2:0:0").delay(.4).delayfb(.9).delays(1/8).gain(3).o(4)
+_$ACCENT: s("bossdr110_cr".slow(8)).hpf(6000).adsr("0:2:0:0").delay(.4).delayfb(.9).delays(1/8).gain(1).o(4)
 _$RISER: s("white".slow(8)).hpf(6000).adsr("13:0:1:0").delay(.4).delayfb(.9).delays(1/8).gain(1).o(4)
 
 _$ONESD: s("-!7 [-!3 sd]".slow(4)).delays(1/16).delay("-!7 [0!2 0 .5]".slow(4)).delayfb(.99).room("-!7 [-!2 0 1]".slow(4)).o(2).fold(1)
