@@ -1,0 +1,65 @@
+// @title Decommission/Migrate
+// @by Eigenkey
+
+setcpm(140/4)
+
+_$KICK: s("bd*4").bank("9000")
+  .room(.1).rsize(4).rlp(5000)
+  .duck(4).duckdepth(.5).duckatt(60/140).fold(1)
+
+_$RHYTHM: s("lt lt - lt lt - lt - lt lt - - lt lt ht -").bank("9000")
+  .room(.1).rsize(4).rlp(5000).hpf(60)
+  .gain(.8)
+
+_$PERC: s("lt lt ht lt ht - ht - lt ht ht - lt - ht lt").bank("ace")
+  .speed(1.2)
+  .pan(square.range(.3, .7).fast(2)).delays(3/16).delay(.3)
+  .gain(.6)
+
+_$CYM: s("[oh rd]".fast(4)).bank("tr909").speed("1.5 1.2".fast(4))
+  .superimpose(x => x.delay(.9).delayfb(".8").pan(tri.range(.1, .9).fast(3)))
+  .gain(.3).room(.3)
+
+_$CLAP: stack(
+  s("cp*4").bank("9000"),
+  s("cp*4").bank("compurhythm8000").pan(.65).late(1/60),
+  s("cp*4").bank("rolandmc303").pan(.35).late(1/64),
+)
+  .gain(.5)
+  .room(.7).rsize(2).rfade(.1).rlp(5000)
+  .o(3)
+
+_$ACCENT: s("bossdr110_cr".slow(8)).hpf(6000).adsr("0:2:0:0").delay(.4).delayfb(.9).delays(1/8).gain(3).o(4)
+_$RISER: s("white".slow(8)).hpf(6000).adsr("13:0:1:0").delay(.4).delayfb(.9).delays(1/8).gain(1).o(4)
+
+_$ONESD: s("-!7 [-!3 sd]".slow(4)).delays(1/16).delay("-!7 [0!2 0 .5]".slow(4)).delayfb(.99).room("-!7 [-!2 0 1]".slow(4)).o(2).fold(1)
+
+$PADS:
+  note("-14,-7")
+  // note("-14,-7,[8 9 10 11]")
+  .scale("b:dorian").s("pipeorgan_quiet_pedal").trans(-12)
+  .att(.1).rel(.3)
+  .fold(2)
+  .room(.7).delays(5/16).delay(.3)
+  // .jux(trans(5))
+  .gain(.7)
+
+_$HI: n(irand(3)).scale("b:dorian").s("ocarina_vib").trans(12)
+  .seg(16).degradeBy(.3)
+  .att(.2).rel(20)
+  .gain(.4)
+
+_$BASS: s("square").fm(slider(5, 1, 5))
+  .note("0 0 7 0 0 7 0 0")
+  .hpf(slider(6000, 0, 6000))
+  // .pickF(
+  //   "1 0 0 1 1 0 1 0 1 1 0 0 1 1", [
+  //     x => x.note("0"),
+  //     x => x.n("<7 10 9 11>"),
+  //   ]
+  // )
+  .seg(16).scale("b:dorian").trans(-36)
+  .superimpose(x => x.s("supersaw").fold(1).fm(3.2).det(.1))
+  .fmh("2.02").fmwave("sine").fmdec(.5).fmsus(.3)
+  .lpf(60).lpe(sine.range(5, 6).slow(7).seg(32)).lpq(5).lpr(.2)
+  .room(.1)
