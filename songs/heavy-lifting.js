@@ -5,34 +5,40 @@ setcpm(130/4)
 
 let snh = rand.seg(16)
 
-$DRUMS: stack(
-  s("bd*4").vel(1.4),
-  s("[rd hh]*4")
-    .sometimesBy(.2, x => x.ply("2 | 4 | 8")),
-  // s("[- sd]*2")
-  //   .sometimes(x => x.ply("2|4"))
-  //   .degradeBy(.3).delay(.3),
+_$DRUMS: stack(
+  s("bd*4").vel(1.4).fold(.9),
+  s("[rd hh*2]*4")
+    // .sometimesBy(.2, x => x.ply("2 | 4 | 8")),
+  // s("[- sd]*2").vel(1.3)
+    // .sometimes(x => x.ply("2|4"))
+    // .degradeBy(.3).delay(.3),
 ).bank("compurhythm1000").gain(.7)
 .duck(2).duckdepth(.4).duckatt(.15)
 
-$BASS:
+_$BASS:
 note("0 -3".slow(4)).euclid(7, 16).scale("d:dorian").trans(-12)
 // note("-3 -4".slow(4)).scale("d:dorian").trans(-12)
-  .s("wt_digital_curses").wt(tri.range(.9, 1).slow(4).seg(32)).asym("2:.5")
+  .s("wt_digital_curses").wt(tri.range(.9, 1).slow(4).seg(32)).dist("2:.5")
   .superimpose(x => x.s("tri"))
   .clip(1).rel(.3)
-  .lpf(50).lpenv(tri.range(5, 8).slow(3).seg(16)).lpa(0).lpd(.1).lpq(3).lps(.3).lpr(1).att(0)
+  .lpf(80).lpenv(tri.range(5, 8).slow(3).seg(16)).lpa(0).lpd(.1).lpq(10).lps(.3).lpr(1).att(0)
   .hpq(10).hpf(40)
   .seg(16)
   .gain(.8)
 
-$SNARE: s("<[-!3 [sd|~]] ~>")
+_$HIT: s("<[-!3 [sd|~]] ~>")
   .bank("moogconcertmatemg1").speed(1.7)
   .dec(.1).sus(.8).vel(2)
   .delay(.9).delays(3/16).delayfb(.7)
   .gain(.4)
 
-$PAD:
+$PLINK: s("metal:9").seg(16).clip(.2)
+  .when("0 0 0 [1 | 0 | 0 | 0]", x => x.speed(saw.range(1, .5).seg(16)))
+  .sometimesBy(.2, x => x.ply("2 | 4"))
+  .sometimesBy(.3, x => x.slow("2"))
+  .room(.3)
+
+_$PAD:
   chord("Dm7 GM7".slow(4)).voicing()
   // chord("Am7 Bo".slow(4)).voicing()
   .s("gm_piccolo")
@@ -49,7 +55,7 @@ $BELL: n(irand(8)).scale("d:dorian")
   )
   .superimpose(
     x => x
-      .fmwave("square")
+      .fmwave("sine")
       .fm(snh.range(3, 4).add(".05|.23"))
       .fmh(2)
       .jux(x => x.fm2(snh.range(6, 12).add(.23)))
