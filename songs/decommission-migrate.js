@@ -21,7 +21,7 @@ _$CYM: s("[oh rd]".fast(4)).bank("tr909").speed("1.5 1.2".fast(4))
   .gain(.3).room(.3)
 
 _$CLAP: stack(
-  s("cp*4").bank("9000"),
+  s("cp*4").bank("yamahary30"),
   s("cp*4").bank("compurhythm8000").pan(.65).late(1/60),
   s("cp*4").bank("rolandmc303").pan(.35).late(1/64),
 )
