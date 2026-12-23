@@ -66,3 +66,18 @@ _$KEYS:
   .room(.8)
   .gain(.4)
   .o(2)
+
+await initHydra()
+
+src(o0)
+  .blend(voronoi(30, .11, .6).colorama(.8)
+    .kaleid(5), 0.1)
+  .modulateRotate(voronoi(30, 3))
+  .modulateScale(osc(10, 0, 1)
+    .rotate(() => time % 360)
+    .kaleid(2))
+  .rotate(() => time % 360 * .3)
+  .modulate(o0, .05)
+  .out(o0)
+
+src(o0).hue(.1).out(o1)

@@ -64,4 +64,33 @@ _$BELL: n(irand(8)).scale("d:dorian")
   .gain(.2)
   .o(2)
 
-all(x => x.room(.4).rfade(.07).rsize(.3).postgain(.8).spectrum({ speed: 3, thickness: 1, min: -60 }))
+all(x => x.room(.4).rfade(.07).rsize(.3).postgain(.8).spectrum({ speed: 5 }))
+
+await initHydra()
+
+speed = .5
+
+src(o0)
+  .blend(
+    osc(10, 2, .3)
+    .modulate(voronoi(2, 0.01, 3), .3)
+    .modulateKaleid(osc(1, 0.3, .1), .2)
+    .rotate(10, .4)
+    .color(.5, .9, 1)
+    .hue(.9)
+    .blend(
+      noise(10, 20, 0.4)
+      .kaleid(40)
+      .modulateRotate(voronoi(4, 3, 2))
+      .contrast(.2), .3), .5)
+  .scrollY(.3, .9)
+  .brightness(.14)
+  .mult(noise(4, 0.5, 0.1)
+  .contrast(0.2)
+  .brightness(.3)
+  .modulateScale(noise(3, .1)
+    .kaleid(100))
+  .modulateRotate(osc(2)))
+  .modulate(src(o0), .3)
+  .saturate(1.2)
+  .out(o0)

@@ -21,7 +21,7 @@ _$CYM: s("[oh rd]".fast(4)).bank("tr909").speed("1.5 1.2".fast(4))
   .gain(.3).room(.3)
 
 _$CLAP: stack(
-  s("cp*4").bank("yamahary30"),
+  s("cp*4").bank("9000"),
   s("cp*4").bank("compurhythm8000").pan(.65).late(1/60),
   s("cp*4").bank("rolandmc303").pan(.35).late(1/64),
 )
@@ -63,3 +63,27 @@ _$BASS: s("square").fm(slider(5, 1, 5))
   .fmh("2.02").fmwave("sine").fmdec(.5).fmsus(.3)
   .lpf(60).lpe(sine.range(5, 6).slow(7).seg(32)).lpq(5).lpr(.2)
   .room(.1)
+
+await initHydra()
+
+speed = .9
+
+src(o0)
+  .blend(
+    osc(10, 0, 0).colorama(.9)
+  .kaleid(2)
+  .rotate(() => (time % 0.3) * 4)
+  .kaleid(3)
+  .modulateRotate(noise(20, 3))
+  .rotate(() => time % 3)
+  .scale(1, height / width)
+    .blend(
+      osc(1, 2, 1)
+      .kaleid(7)
+      .contrast(.2), .3), .1)
+  .modulate(src(o0), .03)
+  .scale(1)
+  .pixelate(200, 200)
+  .brightness(0).contrast(1.08)
+  .hue(.9)
+  .out(o0)
