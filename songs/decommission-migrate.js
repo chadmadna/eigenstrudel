@@ -32,7 +32,7 @@ _$CLAP: stack(
   .o(3)
 
 _$ACCENT: s("bossdr110_cr".slow(8)).hpf(6000).adsr("0:2:0:0").delay(.7).delayfb(.9).delays(1/8).gain(.9).o(4)
-_$RISER: s("white").cubic(3).seg(16).bpf(saw.range(200, 1000).slow(8)).bpq(5).delay(.7).delayfb(.9).delays(1/8).gain(1).o(4)
+_$RISER: s("white").cubic(3).seg(16).bpf(saw.range(200, 2000).slow(8)).bpq(5).delay(.7).delayfb(.9).delays(1/8).gain(.7).o(4)
 
 _$ONESD: s("-!7 [-!3 sd]".slow(4)).delays(1/16).delay("-!7 [0!2 0 .5]".slow(4)).delayfb(.99).room("-!7 [-!2 0 1]".slow(4)).o(2).fold(1)
 
@@ -51,7 +51,7 @@ $HI: n(irand(3)).scale("b:dorian").s("ocarina_vib").trans(12)
   .att(.2).rel(20)
   .gain(.4)
 
-_$BASS: s("square").fm(slider(5, 1, 5)).room(.2)
+$BASS: s("square").fm(slider(1.4, 1, 5)).room(.2)
   .note("0 0 7 0 0 7 0 0")
   // .pickF("1 0 0 1 1 0 1 0 1 1 0 0 1 1", [x => x.note("0"), x => x.n("<7 10 9 11>")])
   // .note("0!3 [0 7]!2 0 7 0 -!8".slow(2)).delay("[0!7 .8] .8".slow(2)).cubic(.3).dec(.15).room(.6)
@@ -59,7 +59,7 @@ _$BASS: s("square").fm(slider(5, 1, 5)).room(.2)
   .superimpose(x => x.s("supersaw").fold(1).fm(3.2).det(.1))
   .fmh("2.02").fmwave("sine").fmdec(.5).fmsus(.3)
   .hpf(slider(65, 0, 65).apply(cutoffFunc))
-  .lpf(slider(3, 0, 6, .1).apply(cutoffFunc)).lpe(sine.range(5, 6).slow(7).seg(32)).lpq(5).lpr(.2)
+  .lpf(slider(0, 0, 6, .1).apply(cutoffFunc)).lpe(sine.range(5, 6).slow(7).seg(32)).lpq(5).lpr(.2)
   .o(5).delays(3/16).delayfb(.8)
   .gain(1.1)
 
