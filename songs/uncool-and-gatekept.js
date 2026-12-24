@@ -6,10 +6,10 @@ setcpm(140/4)
 const cutoffFunc = x => x.mul(0).add(50).pow(x.div(100)).sub(1).mul(19980).div(49).add(20)
 
 $KICK: s("bd*4").bank("emusp12")
-  .room(.2).rsize(2).rlp(5000)
+  .room(.1).rsize(2).rlp(5000)
   .duck(3).duckdepth(.3).duckatt(60/140).asym(.5).o(1)
 
-$TOMS: s("[bd bd bd [bd ht]!2 lt ht*2 lt*2] [bd sd - - - - - -]".slow(2))
+_$TOMS: s("[bd bd bd [bd ht]!2 lt ht*2 lt*2] [bd sd - - - - - -]".slow(2))
   .bank("tr505 concertmatemg1".slow(2)).hpf(200)
   .delay("0 .9".slow(2)).delays(1/4).delayfb(.8)
   .room(.2)
@@ -38,12 +38,12 @@ _$KSH: s("white")
   .o(2)
 
 _$ACCENT: s("bossdr110_cr".slow(8)).hpf(6000).adsr("0:2:0:0").delay(.4).delayfb(.9).gain(1).o(4)
-$RISER: s("white").cubic(2).seg(16).bpf(saw.range(400, 8000).slow(8)).bpq(5).gain(.4).o(2).delay(.4).o(4)
+_$RISER: s("white").cubic(2).seg(16).bpf(saw.range(400, 8000).slow(8)).bpq(5).gain(.4).o(2).delay(.4).o(4)
 
-$BASSMID: s("wt_digital_basique")
+_$BASSMID: s("wt_digital_basique")
   .note("0")
   // .note("0 1 2 3")
-  .note("<0 4 1 6>")
+  // .note("<0 4 1 6>")
   .scale("f:phrygian").trans(-24).seg(16)
   .superimpose(x => x.fm(3.01).fmh(3.01))
   .wt(tri.range(0.5, 0.75).slow(8))
@@ -55,8 +55,8 @@ $BASSMID: s("wt_digital_basique")
 
 
 $BASSLO: 
-  note("0").seg(16)
-  // .note("0 1 2 3").seg(16)
+  // note("0").seg(16)
+  note("0 1 2 3").seg(16)
   // note("<0 4 1 6>").seg(16)
   // note("0 _ 0 _ 0 _ 0 7 0 7 0 _ 0 0 -7 0@17".slow(2)).dec("[.4@15 .6] 1".slow(2))
   .s("square")
@@ -74,7 +74,7 @@ _$PADS:
   .room(1)
   .gain(.8).o(3)
 
-$LEAD:
+_$LEAD:
   note("0 1 2 3").scale("f:phrygian").trans(24).seg(32)
   .s("supersaw").det(tri.range(.5, 1).slow(3))
   .att(.1).rel(.3)
