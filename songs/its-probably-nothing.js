@@ -7,7 +7,7 @@ setcpm(110/4)
 const romanChordMapping = { i: 0, ii: 1, iii: 2, iv: 3, v: 4, vi: 5, vii: 6 }; register('romanChord', function (scaleName, pat) { return pat.as("roman:chordSuffix").fmap(({ roman, chordSuffix}) => { const lower = roman.toLowerCase(); return n(romanChordMapping[lower]).scale(scaleName).fmap(value => { return value.note.slice(0, -1) + (roman == lower ? 'm' : '') + (chordSuffix || ''); }).chord(); }).outerJoin(); });
 const cutoffFunc = x => x.mul(0).add(50).pow(x.div(100)).sub(1).mul(19980).div(49).add(20)
 
-BASS$:
+$BASS:
   note("7 10 11 0 0 _ 0 0 _ 0 0 _ 3 7 9 13")
   // note("7 _ 7 _ 0 0 _ 0 0 _ 7 0 _ 0 0 _")
   .scale("a:minor").trans(-24)
@@ -18,13 +18,13 @@ BASS$:
   .gain(.65)
 
 
-_$KICK: s("bd*4").fold(.6).duck(2).duckdepth(.4).duckatt(.3)
+_$KICK: s("bd*4").fold(.8).duck(2).duckdepth(.4).duckatt(.3)
 
 _$RHYTHM: s("sbd*2 [sh sd - sbd] sbd sbd").fold(1.2)
 
 _$PERCS:
-  // s("bd - sd - - sd - bd bd - sd - bd bd - [sd,sh*3]")
-  s("sd - sd sd - sd sh*4 - sh sh sd sd*4 sh - sd bd")
+  s("bd - sd - - sd - bd bd - sd - bd bd - [sd,sh*3]")
+  // s("sd - sd sd - sd sh*4 - sh sh sd sd*4 sh - sd bd")
   .bank("akaixr10").crush(4)
 
 _$CLAP: stack(
@@ -46,7 +46,7 @@ _$PADS: n(irand(9)).scale("a:minor").trans(7)
   .s("pipeorgan_loud_pedal").euclid(7, 16).late(.5).chop(16)
   .delays(1/16).delay(.4).delayfb(.8).room(1).rsize(12)
   .juxBy(.5, x => x.euclid(9, 16))
-  .gain(slider(0.1788, 0, 0.3))
+  .gain(slider(0.3, 0, 0.3))
 
 _$LEAD:
   note("<10 6s 7 ->".slow(2))
