@@ -37,8 +37,8 @@ _$KSH: s("white")
   .pan(square.range(.3, .7).fast(8))
   .o(2)
 
-_$ACCENT: s("bossdr110_cr".slow(8)).hpf(6000).adsr("0:2:0:0").delay(.4).delayfb(.9).delays(1/8).gain(1).o(2)
-$RISER: s("white").cubic(2).seg(16).bpf(saw.range(400, 8000).slow(8)).bpq(5).gain(.4).o(2).delay(.4)
+_$ACCENT: s("bossdr110_cr".slow(8)).hpf(6000).adsr("0:2:0:0").delay(.4).delayfb(.9).gain(1).o(4)
+$RISER: s("white").cubic(2).seg(16).bpf(saw.range(400, 8000).slow(8)).bpq(5).gain(.4).o(2).delay(.4).o(4)
 
 $BASSMID: s("wt_digital_basique")
   .note("0")
@@ -85,15 +85,15 @@ $LEAD:
 await initHydra()
 
 src(o0)
-	.add(
-		solid(0, 0, 0)
-		.add(
-			voronoi(1000, 5)
-			.mask(noise(200, 0.3))
-			.contrast(.9)
-			.brightness(H(saw.range(0, -.2).fast(4)))
-			.modulateScale(noise(100), .4, .1))
-	)
-	.scale(H("[9 8 11 7 14 10 13 9]"))
+  .add(
+    solid(0, 0, 0)
+    .add(
+      voronoi(1000, 5)
+      .mask(noise(200, 0.3))
+      .contrast(.9)
+      .brightness(H(saw.range(0, -.2).fast(4)))
+      .modulateScale(noise(100), .4, .1))
+  )
+  .scale(H("[9 8 11 7 14 10 13 9]"))
     // .modulate(o0, H(saw.range(.05, 0).fast(4)))
-	.out(o0)
+  .out(o0)
