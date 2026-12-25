@@ -18,13 +18,13 @@ $BASS:
   .gain(.65)
 
 
-_$KICK: s("bd*4").fold(.8).duck(2).duckdepth(.4).duckatt(.3)
+$KICK: s("bd*4").fold(.8).duck(2).duckdepth(.4).duckatt(.3)
 
-_$RHYTHM: s("sbd*2 [sh sd - sbd] sbd sbd").fold(1.2)
+$RHYTHM: s("sbd*2 [sh sd - sbd] sbd sbd").fold(1.2)
 
 _$PERCS:
-  s("bd - sd - - sd - bd bd - sd - bd bd - [sd,sh*3]")
-  // s("sd - sd sd - sd sh*4 - sh sh sd sd*4 sh - sd bd")
+  // s("bd - sd - - sd - bd bd - sd - bd bd - [sd,sh*3]")
+  s("sd - sd sd - sd sh*4 - sh sh sd sd*4 sh - sd bd")
   .bank("akaixr10").crush(4)
 
 _$CLAP: stack(
@@ -35,29 +35,29 @@ _$CLAP: stack(
   .gain(.5)
   .room(.7).rsize(2).rfade(.1).rlp(5000)
 
-_$CYM: s("rd hh*2".fast(4)).bank("tr909")
+$CYM: s("rd hh*2".fast(4)).bank("tr909")
   .speed(perlin.range(1, 1.3))
   .when("0 1".fast(4), x => x
     .sometimesBy(.3, x => x.ply("2 | 4").clip("3".div("2 | 4")))
   )
   .gain(.6).room(.3)
 
-_$PADS: n(irand(9)).scale("a:minor").trans(7)
+$PADS: n(irand(9)).scale("a:minor").trans(7)
   .s("pipeorgan_loud_pedal").euclid(7, 16).late(.5).chop(16)
   .delays(1/16).delay(.4).delayfb(.8).room(1).rsize(12)
   .juxBy(.5, x => x.euclid(9, 16))
   .gain(slider(0.3, 0, 0.3))
 
-_$LEAD:
+$LEAD:
   note("<10 6s 7 ->".slow(2))
   // note("<10 7 7 8>".slow(2))
   .rel(.5).att(.3)
   .scale("a:minor")
   .s("recorder_alto_vib")
   .room(.3).delay(.5)
-  .gain(1.6)
+  .gain(3).o(2)
 
-_$KEYS:
+$KEYS:
   "<ii:7b5 V:7b9 [i -@31]@2>".slow(2)
   // "<i:6 VI:M7 ii:7b5 V:7b9b13>".slow(2)
   .romanChord("a:minor").voicing()
