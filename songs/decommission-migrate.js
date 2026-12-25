@@ -36,7 +36,7 @@ _$RISER: s("white").cubic(3).seg(16).bpf(saw.range(200, 2000).slow(8)).bpq(5).de
 
 _$ONESD: s("-!7 [-!3 sd]".slow(4)).delays(1/16).delay("-!7 [0!2 0 .5]".slow(4)).delayfb(.99).room("-!7 [-!2 0 1]".slow(4)).o(2).fold(1)
 
-$PADS:
+_$PADS:
   note("-14,-7")
   // note("-14,-7,[8 9 10 11]")
   .scale("b:dorian").s("pipeorgan_quiet_pedal").trans(-12)
@@ -44,7 +44,7 @@ $PADS:
   .fold(2)
   .room(.7).delays(5/16).delay(.3)
   // .jux(trans(5))
-  .gain(.7)
+  .gain(.9)
 
 $HI: n(irand(3)).scale("b:dorian").s("ocarina_vib").trans(12)
   .seg(16).degradeBy(.3)
