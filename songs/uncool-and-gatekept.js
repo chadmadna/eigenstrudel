@@ -23,7 +23,7 @@ _$PERCS: s("perc:1 perc:0!2 perc:1 perc:0!2 perc:1 perc:0".fast(2)).bank("9000")
   .room(.1).rlp(600)
   .gain(.1).o(2)
 
-$HATS: s("hh*4".fast(4)).bank("bossdr110 bossdr220".fast(4))
+_$HATS: s("hh*4".fast(4)).bank("bossdr110 bossdr220".fast(4))
   .speed(tri.range(1, 1.3).slow(4))
   .pan(tri.range(.2, .8).fast(3))
   .gain(.4).o(2)
@@ -32,16 +32,16 @@ _$CYM: s("[rd]*8").vel(".4 1".fast(4)).bank("rolandmc303")
   .gain(.6).o(2)
 
 _$KSH: s("white")
-  .hpf(6000)
-  .struct("<[x - x x - x x x]*2 ->")
+  .hpf(3000)
+  .struct("<[x - x x - x x x]*2>")
   .clip(.75).room(.6).fold(2)
   .pan(square.range(.3, .7).fast(8))
-  .o(2)
+  .gain(.6).o(2)
 
 _$ACCENT: s("bossdr110_cr".slow(8)).hpf(6000).adsr("0:2:0:0").delay(.4).delayfb(.9).gain(1).o(4)
 _$RISER: s("white").cubic(2).seg(16).bpf(saw.range(400, 8000).slow(8)).bpq(5).gain(.4).o(2).delay(.4).o(4)
 
-$BASSMID: s("wt_digital_basique")
+_$BASSMID: s("wt_digital_basique")
   .note("0")
   // .note("0 1 2 3")
   // .note("<0 4 1 6>")
@@ -56,10 +56,10 @@ $BASSMID: s("wt_digital_basique")
 
 
 _$BASSLO: 
-  note("0").seg(16)
+  // note("0").seg(16)
   // note("0 1 2 3").seg(16)
   // note("<0 4 1 6>").seg(16)
-  // note("0 _ 0 _ 0 _ 0 7 0 7 0 _ 0 0 -7 0@17".slow(2)).dec("[.4@15 .6] 1".slow(2))
+  note("0 _ 0 _ 0 _ 0 7 0 7 0 _ 0 0 -7 0@17".slow(2)).dec("[.4@15 .6] 1".slow(2))
   .s("square")
   .lpf(40).lpe(5).lpd(.1).lps(.3).lpq(2)
   .fm(8).fmh(1.01).fmdec(.15).fmsus(.3)
@@ -68,7 +68,7 @@ _$BASSLO:
   .room(.3)
   .gain(.8).o(4)
 
-_$PADS:
+$PADS:
   note("<0 -1 1 [0,-3]>")
   .scale("f:phrygian").s("gm_guitar_harmonics")
   .att(.1).rel(.4)
@@ -83,6 +83,8 @@ _$LEAD:
   .hpf(2000).lpf(12000)
   .room(1)
   .gain(1).o(3)
+
+all(x => x.postgain(.4))
 
 await initHydra()
 
@@ -99,4 +101,3 @@ src(o0)
   .scale(H("[9 8 11 7 14 10 13 9]"))
     // .modulate(o0, H(saw.range(.05, 0).fast(4)))
   .out(o0)
-  
